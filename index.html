@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterworks SCADA — Pump Station Digital Twin (Three.js)</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#unit-list">Skip to equipment list</a>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="name">Waterworks SCADA</span>
+      <span class="sub">Pump Station · Line A</span>
+    </div>
+    <div class="hud">
+      <span id="sim-led" class="led" aria-label="Live feed active"></span>
+      <span class="hud-label">LIVE</span>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="hud-label">PLC-CEN-01</span>
+    </div>
+  </header>
+
+  <main class="body">
+    <section class="stage-wrap" id="stage">
+      <canvas id="scada-canvas" aria-label="Interactive 3D pump station"></canvas>
+
+      <div class="views" role="group" aria-label="Camera views">
+        <button type="button" data-view="iso" aria-pressed="true">ISO</button>
+        <button type="button" data-view="front">FRONT</button>
+        <button type="button" data-view="top">TOP</button>
+        <button type="button" data-view="pump">PUMP</button>
+      </div>
+
+      <div class="tools" role="group" aria-label="Display tools">
+        <button type="button" id="btn-wire" aria-pressed="false">WIREFRAME</button>
+        <button type="button" id="btn-sim" aria-pressed="true">LIVE FEED</button>
+      </div>
+
+      <p class="hint">Click any equipment or pick from the list</p>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Selected Unit</h2>
+        <p class="unit-id" id="unit-id">TAG: PMP-CEN-01</p>
+        <p class="unit-name" id="unit-name">Centrifugal Pump A</p>
+        <div class="telemetry" id="unit-telemetry"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Equipment</h2>
+        <ul id="unit-list" class="unit-list" tabindex="0"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Event Log</h2>
+        <ul id="event-log" class="events"></ul>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
